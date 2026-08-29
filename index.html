@@ -1,205 +1,217 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>our-kakeibo | ふたりのためのAI家計簿</title>
-    <style>
-        :root {
-            --primary-bg: #fdfdfd;
-            --accent-pink: #ffb7c5; /* あわい桜色 */
-            --accent-blue: #bfeaf5; /* あわい空色 */
-            --text-main: #5a5a5a;
-            --text-sub: #888;
-            --card-bg: #ffffff;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Kakeibo - 使い方ガイド</title>
+  <style>
+    :root {
+      --primary-color: #06C755; /* LINE Green */
+      --bg-color: #f4f6f8;
+      --card-bg: #ffffff;
+      --text-color: #333333;
+      --sub-text: #666666;
+      --border-color: #e0e0e0;
+    }
 
-        body {
-            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
-            line-height: 1.7;
-            color: var(--text-main);
-            margin: 0;
-            background-color: var(--primary-bg);
-            background-image: radial-gradient(#eee 1px, transparent 1px);
-            background-size: 20px 20px;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 20px 12px;
+      line-height: 1.6;
+    }
 
-        .container {
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 60px 20px;
-        }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
 
-        header {
-            text-align: center;
-            margin-bottom: 50px;
-        }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
 
-        .dog-icon {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            border: 4px solid white;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            margin-bottom: 20px;
-            object-fit: cover;
-        }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
 
-        h1 {
-            color: var(--accent-pink);
-            font-size: 2rem;
-            margin: 0;
-            letter-spacing: 0.1rem;
-        }
+    p.subtitle {
+      color: var(--sub-text);
+      font-size: 0.9rem;
+      margin: 0;
+    }
 
-        .tagline {
-            font-size: 0.9rem;
-            color: var(--text-sub);
-            margin-top: 5px;
-        }
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
 
-        .card {
-            background: var(--card-bg);
-            padding: 35px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-            margin-bottom: 30px;
-        }
+    h2 {
+      font-size: 1.1rem;
+      border-bottom: 2px solid var(--primary-color);
+      padding-bottom: 6px;
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: #111;
+    }
 
-        h2 {
-            font-size: 1.25rem;
-            color: var(--accent-pink);
-            border-bottom: 2px solid var(--accent-blue);
-            display: inline-block;
-            margin-top: 0;
-            margin-bottom: 20px;
-        }
+    .cmd-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
 
-        .step {
-            margin-bottom: 20px;
-        }
+    .cmd-table th, .cmd-table td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
 
-        .step strong {
-            display: block;
-            font-size: 1.05rem;
-            margin-bottom: 5px;
-        }
+    .cmd-table th {
+      color: var(--sub-text);
+      font-weight: 600;
+    }
 
-        .ai-example {
-            background-color: #fff9fb;
-            padding: 20px;
-            border-radius: 15px;
-            border: 1px dashed var(--accent-pink);
-            margin-top: 10px;
-        }
+    code {
+      background: #f0f0f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #d63384;
+    }
 
-        .ai-example i {
-            display: block;
-            color: var(--text-sub);
-            font-size: 0.9rem;
-            padding-left: 12px;
-            border-left: 3px solid var(--accent-pink);
-            margin: 8px 0;
-            font-style: normal;
-        }
+    .example-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
 
-        .btn {
-            display: inline-block;
-            background: var(--accent-pink);
-            color: white;
-            padding: 12px 30px;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-            transition: all 0.3s;
-            margin-top: 10px;
-        }
+    .example-list li {
+      background: #f8f9fa;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      border-left: 4px solid var(--primary-color);
+    }
 
-        .btn:hover {
-            opacity: 0.8;
-            transform: translateY(-2px);
-        }
+    .example-list .desc {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--sub-text);
+      margin-top: 2px;
+    }
 
-        hr {
-            border: none;
-            border-top: 1px solid #f0f0f0;
-            margin: 20px 0;
-        }
+    .btn-container {
+      text-align: center;
+      margin-top: 24px;
+    }
 
-        footer {
-            text-align: center;
-            font-size: 0.8rem;
-            color: #ccc;
-            margin-top: 60px;
-        }
+    .btn {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: white;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 24px;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(6, 199, 85, 0.3);
+      transition: opacity 0.2s;
+    }
 
-        code {
-            background: #f4f4f4;
-            padding: 2px 5px;
-            border-radius: 4px;
-            font-family: monospace;
-        }
-    </style>
+    .btn:hover {
+      opacity: 0.9;
+    }
+  </style>
 </head>
 <body>
 
 <div class="container">
-    <header>
-        <img src="dog_akitainu.png" alt="our-kakeibo dog" class="dog-icon">
-        <h1>our-kakeibo</h1>
-        <div class="tagline">Gemini AI × LINE でつくる、ふたりだけのスマートな家計簿</div>
-    </header>
+  <header>
+    <h1>💰 Our Kakeibo</h1>
+    <p class="subtitle">LINE Bot 家計簿の使い方ガイド</p>
+  </header>
 
-    <section class="card">
-        <h2>About</h2>
-        <p>「いつものLINEメッセージ」を送るだけ。Gemini APIが内容を解析し、Googleスプレッドシートへ自動で記録します。もう、家計簿のためにアプリを開く必要はありません。</p>
-    </section>
+  <!-- コマンド一覧 -->
+  <div class="card">
+    <h2>📱 コマンド一覧</h2>
+    <table class="cmd-table">
+      <thead>
+        <tr>
+          <th>コマンド</th>
+          <th>説明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>💰 ...</code></td>
+          <td>支出データを登録します</td>
+        </tr>
+        <tr>
+          <td><code>精算</code></td>
+          <td>今月の精算結果を表示</td>
+        </tr>
+        <tr>
+          <td><code>精算 2026-01</code></td>
+          <td>過去の指定月の精算を表示</td>
+        </tr>
+        <tr>
+          <td><code>締め</code></td>
+          <td>今月を確定してロック</td>
+        </tr>
+        <tr>
+          <td><code>締め 2026-01</code></td>
+          <td>指定月を確定してロック</td>
+        </tr>
+        <tr>
+          <td><code>エクセル</code></td>
+          <td>スプレッドシートのURLを取得</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-    <section class="card">
-        <h2>How to Use</h2>
-        
-        <div class="step">
-            <strong>1. かんたん入力</strong>
-            <p><code>💰 分類 金額 支払者</code> の順で送るだけで記帳完了！</p>
-        </div>
+  <!-- 支出入力の書き方 -->
+  <div class="card">
+    <h2>💡 支出入力（💰）の書き方</h2>
+    <p style="font-size: 0.85rem; color: var(--sub-text); margin-top: -8px;">
+      基本形式：<code>💰 [日付] [分類] [金額] [名前]</code>
+    </p>
+    <ul class="example-list">
+      <li>
+        <code>💰 食費 1500 みおう</code>
+        <span class="desc">今日買ったものを入力（日付は省略OK）</span>
+      </li>
+      <li>
+        <code>💰 15日 日用品 800 こうき</code>
+        <span class="desc">今月の「15日」の支出として登録</span>
+      </li>
+      <li>
+        <code>💰 1/15 交際費 3000 みおう</code>
+        <span class="desc">今年の「1月15日」の支出として登録（過去月もOK）</span>
+      </li>
+      <li>
+        <code>💰 2026/01/15 固定費 50000 こうき</code>
+        <span class="desc">年月日をフル指定して登録</span>
+      </li>
+    </ul>
+  </div>
 
-        <div class="ai-example">
-            <strong>✨ AIにおまかせ（自由入力）</strong>
-            <p>形式を気にせず、思いついたまま送ってもAIが読み取ります。</p>
-            <i>「昨日の飲み会〇〇が10000円払った」</i>
-            <i>「スタバで新作飲んだよ 800円 △△」</i>
-        </div>
-
-        <hr>
-
-        <div class="step">
-            <strong>2. 精算を確認する</strong>
-            <p>「精算」と送れば、今月のふたりの支払いバランスをAIが教えてくれます。</p>
-            <p>「精算 2026-01」のように月を指定して過去分を見ることもできます。</p>
-        </div>
-
-        <div class="step">
-            <strong>3. スプレッドシートを見る</strong>
-            <p>「エクセル」と送れば、いつでも共有家計簿のURLを表示します。🐶</p>
-        </div>
-    </section>
-
-    <section class="card">
-        <h2>Developer Setup</h2>
-        <p>このプロジェクトはGoogle Apps Script (GAS) 上で動作します。</p>
-        <ol>
-            <li>GitHubから <code>main.gs</code> をコピー</li>
-            <li>GASのスクリプトプロパティにAPIキー等を設定</li>
-            <li>LINE DevelopersでWebhook URLを登録</li>
-        </ol>
-        <div style="text-align: center;">
-            <a href="https://github.com/qmoooi/our-kakeibo" class="btn">GitHub Repository</a>
-        </div>
-    </section>
-
-    <footer>
-        &copy; 2026 qmoooi Project. 
-    </footer>
+  <!-- 注意点 -->
+  <div class="card">
+    <h2>⚠️ 注意事項</h2>
+    <ul style="padding-left: 20px; font-size: 0.88rem; margin: 0; color: #444;">
+      <li>項目間は<b>スペース</b>で区切ってください。</li>
+      <li><code>締め</code> コマンドを実行した月は、安全のため後から追加入力できなくなります。</li>
+    </ul>
+  </div>
 </div>
 
 </body>
