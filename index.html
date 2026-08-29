@@ -45,11 +45,28 @@
             object-fit: cover;
         }
 
+        .title-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
         h1 {
             color: var(--accent-pink);
             font-size: 2rem;
             margin: 0;
             letter-spacing: 0.1rem;
+        }
+
+        .version-badge {
+            background-color: var(--accent-blue);
+            color: #4a7c89;
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 2px 10px;
+            border-radius: 12px;
+            line-height: 1.4;
         }
 
         .tagline {
@@ -146,7 +163,10 @@
 <div class="container">
     <header>
         <img src="dog_akitainu.png" alt="our-kakeibo dog" class="dog-icon">
-        <h1>our-kakeibo</h1>
+        <div class="title-wrapper">
+            <h1>our-kakeibo</h1>
+            <span class="version-badge">v2.0</span>
+        </div>
         <div class="tagline">LINE でつくる、ふたりだけのスマートな家計簿</div>
     </header>
 
